@@ -42,7 +42,9 @@ try {
   await board.scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   await capture('board', 1.4);
-  await page.screenshot({ path: resolve(outputDirectory, 'signal-garden-board.png') });
+  await page.screenshot({
+    path: resolve(outputDirectory, 'signal-garden-board.png'),
+  });
 
   const cells = await page.locator('.garden-cell').evaluateAll((elements) =>
     elements.map((element) => ({
@@ -82,12 +84,16 @@ try {
   await page.locator('#result-title').scrollIntoViewIfNeeded();
   await page.waitForTimeout(500);
   await capture('result', 4);
-  await page.screenshot({ path: resolve(outputDirectory, 'signal-garden-result.png') });
+  await page.screenshot({
+    path: resolve(outputDirectory, 'signal-garden-result.png'),
+  });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload({ waitUntil: 'networkidle' });
   await page.getByRole('heading', { name: 'Choose your next shoot' }).waitFor();
-  await page.screenshot({ path: resolve(outputDirectory, 'signal-garden-mobile.png') });
+  await page.screenshot({
+    path: resolve(outputDirectory, 'signal-garden-mobile.png'),
+  });
 } finally {
   await browser.close();
 }
@@ -122,5 +128,6 @@ const result = spawnSync(
   ],
   { stdio: 'inherit' }
 );
-if (result.status !== 0) throw new Error('ffmpeg could not create the demo video.');
+if (result.status !== 0)
+  throw new Error('ffmpeg could not create the demo video.');
 console.log(videoPath);

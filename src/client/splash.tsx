@@ -1,60 +1,73 @@
 import './index.css';
 
-import { navigateTo } from '@devvit/web/client';
 import { context, requestExpandedMode } from '@devvit/web/client';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-export const Splash = () => {
+function LeafMark() {
   return (
-    <div className="flex relative flex-col justify-center items-center min-h-screen gap-4 bg-white dark:bg-gray-900">
-      <img
-        className="object-contain w-1/2 max-w-[250px] mx-auto"
-        src="/snoo.png"
-        alt="Snoo"
+    <svg className="leaf-mark" viewBox="0 0 44 44" aria-hidden="true">
+      <path d="M8 35C8 18 19 7 37 7c0 18-11 29-29 28Z" />
+      <path
+        className="leaf-vein"
+        d="M9 35c7-9 13-14 25-23M17 27l-1-8M24 21l8 1"
       />
-      <div className="flex flex-col items-center gap-2">
-        <h1 className="text-2xl font-bold text-center text-gray-900 dark:text-white">
-          Hey {context.username ?? 'user'} 👋
-        </h1>
-        <p className="text-base text-center text-gray-600 dark:text-gray-300">
-          Edit{' '}
-          <span className="bg-[#e5ebee] dark:bg-gray-700 px-1 py-0.5 rounded">
-            src/client/splash.tsx
-          </span>{' '}
-          to get started.
+    </svg>
+  );
+}
+
+export const Splash = () => {
+  const username = context?.username ?? 'gardener';
+
+  return (
+    <div className="splash-shell">
+      <div className="splash-panel">
+        <header className="splash-header">
+          <LeafMark />
+          <span className="brand-copy">
+            <strong>Signal Garden</strong>
+            <small>a Reddit daily</small>
+          </span>
+        </header>
+
+        <div className="splash-copy">
+          <p className="splash-kicker">A fresh route every day</p>
+          <h1>Ten moves. One strongest path.</h1>
+          <p>
+            Guide the redbud to the beacon, collect dew blossoms, and compare
+            routes with today’s gardeners.
+          </p>
+        </div>
+
+        <div className="splash-map" aria-hidden="true">
+          {[8, 6, 1, 1, 9, 7, 9, 6, 4, 1, 5, 8, 9, 4, 8].map(
+            (energy, index) => (
+              <span
+                key={`${energy}-${index}`}
+                className={
+                  index === 0 || index === 11 || index === 12 ? 'is-path' : ''
+                }
+              >
+                {energy}
+                {index === 8 && <i>✦</i>}
+              </span>
+            )
+          )}
+        </div>
+
+        <button
+          className="splash-cta"
+          type="button"
+          onClick={(event) => requestExpandedMode(event.nativeEvent, 'game')}
+        >
+          Open today’s garden
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <p className="splash-note">
+          Ready, u/{username}? Your route is waiting.
         </p>
       </div>
-      <div className="flex items-center justify-center mt-5">
-        <button
-          className="flex items-center justify-center bg-[#d93900] dark:bg-orange-600 text-white w-auto h-10 rounded-full cursor-pointer transition-colors px-4 hover:bg-[#c23300] dark:hover:bg-orange-700"
-          onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}
-        >
-          Tap to Start
-        </button>
-      </div>
-      <footer className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 text-[0.8em] text-gray-600 dark:text-gray-400">
-        <button
-          className="cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
-          onClick={() => navigateTo('https://developers.reddit.com/docs')}
-        >
-          Docs
-        </button>
-        <span className="text-gray-300 dark:text-gray-600">|</span>
-        <button
-          className="cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
-          onClick={() => navigateTo('https://www.reddit.com/r/Devvit')}
-        >
-          r/Devvit
-        </button>
-        <span className="text-gray-300 dark:text-gray-600">|</span>
-        <button
-          className="cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
-          onClick={() => navigateTo('https://discord.com/invite/R7yu2wh9Qz')}
-        >
-          Discord
-        </button>
-      </footer>
     </div>
   );
 };
