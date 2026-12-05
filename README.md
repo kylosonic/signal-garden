@@ -41,6 +41,10 @@ npm run demo
 Open `http://localhost:4180`. The browser uses the real puzzle generator and
 submission scoring locally when the Devvit API is not available.
 
+With the preview running, `npm run record:demo` uses Playwright to solve the
+current board and writes a captioned demo video plus screenshots to
+`docs/evidence/`.
+
 ### Verification
 
 ```bash
