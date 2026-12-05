@@ -5,6 +5,11 @@ hackathon. Each UTC day grows a new 5×6 board. Players guide a redbud from the
 bottom-left corner to the beacon in the top-right, moving only east or north,
 while collecting the highest-energy route and up to three dew bonuses.
 
+![Signal Garden browser preview](docs/evidence/signal-garden-result.png)
+
+The Devpost-ready project copy and judge walkthrough are in
+[SUBMISSION.md](./SUBMISSION.md).
+
 Every route takes exactly nine moves. The strongest possible route is computed
 when the puzzle is generated, so the leaderboard compares players against the
 same objective target. Each player gets one submitted route per day, while
